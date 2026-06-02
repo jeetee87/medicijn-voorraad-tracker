@@ -48,6 +48,33 @@ def verwijder_medicijn(id):
     conn.commit()
     conn.close()
 
+def haal_enkel_medicijn_op(id):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT id, naam, dosering, eenheid
+        FROM medicijnen
+        WHERE id = ?
+    """, (id,))
+
+    toon_medicijn = cursor.fetchone()
+    conn.close()
+
+    return toon_medicijn
+
+def wijzig_dosering(id, nieuwe_dosering):
+    conn = sqlite3.connect(DB_NAME)
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE medicijnen
+        SET dosering = ?
+        WHERE id = ?
+    """, (nieuwe_dosering, id))
+
+    conn.commit()
+    conn.close()
 
 def haal_medicijnen_op():
     conn = sqlite3.connect(DB_NAME)

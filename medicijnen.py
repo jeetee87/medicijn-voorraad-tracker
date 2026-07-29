@@ -2,7 +2,6 @@ import sqlite3
 
 DB_NAME = "medicijnen.db"
 
-
 def create_database():
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()

@@ -7,6 +7,7 @@ Ontwikkeld om medicatiebeheer binnen mijn gezin te ondersteunen.
 
 import os
 from datetime import datetime
+# Database en functies importeren
 from medicijnen import (
     create_database,
     voeg_medicijn_toe,
@@ -21,9 +22,11 @@ from medicijnen import (
 def clear_screen():
     os.system("cls")
 
+# Schema's voor ochtend- en avondmedicatie
 OCHTENDSCHEMA = {}
 AVONDSCHEMA = {}
 
+# Toon het hoofdmenu
 def show_menu():
     print("\n===== HOOFD MENU =====")
     print("1. Medicijn toevoegen")
@@ -34,6 +37,7 @@ def show_menu():
     print("6. Voorraad aanpassen")
     print("7. Afsluiten")
 
+# Toon het menu voor medicatie toedienen
 def show_toedienen_menu():
     print("\n===== TOEDIENEN MENU =====")
     print("1. Ochtend medicatie toedienen")
@@ -43,6 +47,7 @@ def show_toedienen_menu():
     print("5. Enkel medicijn toedienen")
     print("6. Terug naar Hoofdmenu")
 
+# Voeg een nieuw medicijn toe aan de database
 def add_medicijn():
     naam = input("Medicijnnaam: ")
     dosering = float(input("Dosering: "))
@@ -54,6 +59,7 @@ def add_medicijn():
 
     print("Medicijn toegevoegd.")
 
+# Verwijder een medicijn op basis van ID
 def verwijder_medicijn_menu():
     medicijnen = haal_medicijnen_op()
 
@@ -72,6 +78,7 @@ def verwijder_medicijn_menu():
     except ValueError:
         print("Ongeldig ID.")
 
+# Wijzig de dosering van een bestaand medicijn
 def wijzig_medicijn():
     medicijnen = haal_medicijnen_op()
 
@@ -96,13 +103,14 @@ def wijzig_medicijn():
             print("Dosering moet groter zijn dan 0.")
             return
 
-        wijzig_dosering(id, nieuwe_dosering)
+        wijzig_dosering(medicijn_id, nieuwe_dosering)
 
         print("Medicijn dosering gewijzigd.")
 
     except ValueError:
         print("Ongeldige invoer (gebruik alleen cijfers).")
 
+# Toon het geselecteerde medicatieschema
 def show_schema(lijst):
     if lijst == OCHTENDSCHEMA:
         naam = "OCHTENSCHEMA"
@@ -128,6 +136,7 @@ def show_schema(lijst):
     
     print("-" * 65)
 
+# Voeg medicijnen toe aan een ochtend- of avondschema
 def schema_beheren(keuze):
     if keuze is OCHTENDSCHEMA:
         schema = OCHTENDSCHEMA
@@ -162,6 +171,7 @@ def schema_beheren(keuze):
         print(schema)
         input(...)
 
+# Dien alle medicijnen uit een schema toe
 def schema_toedienen(keuze):
     if keuze is OCHTENDSCHEMA:
         schema = OCHTENDSCHEMA
@@ -173,9 +183,9 @@ def schema_toedienen(keuze):
     for medicijn_id in schema:
         medicijn_toegediend(medicijn_id, schema[medicijn_id])
 
-
+# Toon alle medicijnen uit de database
 def show_medicijnlijst():
-    print("\n==================== MEDICIJNLIJST GEORGE ====================")
+    print("\n==================== MEDICIJNLIJST ====================")
     print(datetime.today().strftime("%A %d/%m/%Y \n"))
 
     medicijnen = haal_medicijnen_op()
@@ -187,12 +197,12 @@ def show_medicijnlijst():
     print(f"{'ID':<5}{'Naam':<20}{'Dosering':<10}{'Voorraad':<10}{'Bestelgrens'}")
     print("-" * 65)
 
-    for id, naam, dosering, eenheid, voorraad, bestelgrens in medicijnen:
-        print(f"{id:<5}{naam:<20}{str(dosering)}{eenheid:<10}{voorraad:<10}{bestelgrens}")
+    for medicijn_id, naam, dosering, eenheid, voorraad, bestelgrens in medicijnen:
+        print(f"{medicijn_id:<5}{naam:<20}{str(dosering)}{eenheid:<10}{voorraad:<10}{bestelgrens}")
     
     print("-" * 65)
 
-# medicijnen toedienen
+# Verwerkt de keuzes uit het toedieningsmenu
 def keuze_medicijn_toedienen():
     keuze_gebruiker = input("Maak uw keuze: ")
     if keuze_gebruiker == "1":
@@ -210,6 +220,7 @@ def keuze_medicijn_toedienen():
     else:
         print("Geen geldige invoer")
 
+# Dien één specifiek medicijn toe
 def enkel_medicijn_toedienen():
     show_medicijnlijst()
 
@@ -237,7 +248,7 @@ def enkel_medicijn_toedienen():
     except ValueError:
         print("Ongeldige invoer.")
 
-
+# Pas handmatig de voorraad van een medicijn aan
 def voorraad_aanpassen_menu():
     show_medicijnlijst()
 
@@ -256,7 +267,7 @@ def voorraad_aanpassen_menu():
     except ValueError:
         print("Ongeldige invoer.")
 
-
+# Hoofdprogramma
 def main():
     create_database()
 
